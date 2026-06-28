@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đỗ Văn Trung - Creative Portfolio</title>
+    <!-- Tailwind CSS cho layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            100: '#FDFBF7',
+                            200: '#F5EFE6', // Màu nền chính
+                            300: '#E8DCC4'
+                        },
+                        redbrown: {
+                            500: '#A34343', // Nâu đỏ sáng
+                            600: '#8B3A3A', // Nâu đỏ chủ đạo
+                            700: '#692A2A',
+                            800: '#4A1D1D'
+                        },
+                        dark: '#2D2926'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5EFE6;
+            color: #2D2926;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Creative Blob Shape for Image */
+        .blob-shape {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: morph 8s ease-in-out infinite;
+            box-shadow: 15px 15px 0px #8B3A3A;
+            transition: all 0.5s ease;
+        }
+        
+        .blob-shape:hover {
+            box-shadow: 25px 25px 0px #A34343;
+            transform: translateY(-5px);
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; }
+            34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+        }
+
+        /* Mascot Animations */
+        .mascot-container {
+            animation: float 4s ease-in-out infinite;
+        }
+        .mascot-arm-left {
+            transform-origin: top right;
+            animation: wave 2s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(30deg); }
+        }
+
+        /* Custom Cards */
+        .glass-card {
+            background: rgba(253, 251, 247, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 58, 58, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: #8B3A3A;
+            box-shadow: 0 20px 40px -15px rgba(139, 58, 58, 0.2);
+        }
+
+        /* Section Title Underline */
+        .title-line {
+            position: relative;
+            display: inline-block;
+        }
+        .title-line::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40%;
+            height: 4px;
+            background-color: #8B3A3A;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .title-line:hover::after {
+            width: 100%;
+        }
+
+        /* Skill Pills */
+        .skill-pill {
+            background-color: white;
+            border: 2px solid #E8DCC4;
+            color: #8B3A3A;
+            transition: all 0.3s;
+        }
+        .skill-pill:hover {
+            background-color: #8B3A3A;
+            color: white;
+            border-color: #8B3A3A;
+        }
+
+        /* AI Chat Widget Styles */
+        #ai-chat-window {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform-origin: bottom right;
+        }
+        .chat-open {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        .chat-closed {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+        .message-bot {
+            background-color: white;
+            color: #2D2926;
+            border: 1px solid #E8DCC4;
+            border-radius: 1rem 1rem 1rem 0;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            align-self: flex-start;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+        .message-user {
+            background-color: #8B3A3A;
+            color: white;
+            border-radius: 1rem 1rem 0 1rem;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            align-self: flex-end;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+        .typing-indicator span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #8B3A3A;
+            border-radius: 50%;
+            margin-right: 3px;
+            animation: typing 1s infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; margin-right: 0; }
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-dark">
+
+    <nav class="fixed w-full z-50 bg-beige-100/90 backdrop-blur-md border-b border-beige-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <span class="font-serif font-bold text-2xl text-redbrown-600 tracking-wider">ĐVT.</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-semibold hover:text-redbrown-600 transition">Giới thiệu</a>
+                    <a href="#projects" class="text-sm font-semibold hover:text-redbrown-600 transition">Dự án</a>
+                    <a href="#skills" class="text-sm font-semibold hover:text-redbrown-600 transition">Kỹ năng</a>
+                    <a href="#contact" class="px-5 py-2 bg-redbrown-600 text-white rounded-full text-sm font-semibold hover:bg-redbrown-700 transition shadow-lg">Liên hệ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Content Left -->
+                <div class="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-beige-300/50 text-redbrown-600 font-semibold text-sm mb-6 shadow-sm border border-beige-300">
+                        💊 Dược sĩ | 📊 Data Analyst | 💼 CEO
+                    </div>
+                    <h1 class="font-serif text-5xl lg:text-6xl font-bold leading-tight mb-6 text-dark">
+                        Xin chào, tôi là <br>
+                        <span class="text-redbrown-600">Đỗ Văn Trung</span>
+                    </h1>
+                    <p class="text-lg lg:text-xl text-gray-600 mb-8 max-w-lg leading-relaxed">
+                        Chuyên gia đa nhiệm kết hợp chuyên môn ngành Dược, phân tích dữ liệu chăm sóc sức khỏe và quản trị vận hành sáng tạo.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#projects" class="px-8 py-3 bg-redbrown-600 text-white rounded-full font-bold shadow-lg hover:shadow-xl hover:bg-redbrown-700 transition-all transform hover:-translate-y-1">
+                            Xem Dự án
+                        </a>
+                        <a href="#about" class="px-8 py-3 bg-transparent border-2 border-redbrown-600 text-redbrown-600 rounded-full font-bold hover:bg-redbrown-50 transition-all">
+                            Về tôi
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image Right -->
+                <div class="w-full lg:w-1/2 flex justify-center relative">
+                    <!-- The Animated Mascot -->
+                    <div class="absolute -top-10 -left-10 z-20 mascot-container drop-shadow-xl hidden md:block">
+                        <svg width="120" height="120" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shadow -->
+                            <ellipse cx="100" cy="180" rx="40" ry="10" fill="rgba(0,0,0,0.1)"/>
+                            <!-- Left Arm (Waving) -->
+                            <path class="mascot-arm-left" d="M 60 100 Q 20 80 40 40" fill="none" stroke="#8B3A3A" stroke-width="12" stroke-linecap="round"/>
+                            <!-- Right Arm -->
+                            <path d="M 140 100 Q 180 120 160 160" fill="none" stroke="#8B3A3A" stroke-width="12" stroke-linecap="round"/>
+                            <!-- Pill Body Top (Reddish Brown) -->
+                            <path d="M 60 100 L 60 70 A 40 40 0 0 1 140 70 L 140 100 Z" fill="#8B3A3A"/>
+                            <!-- Pill Body Bottom (Beige/White) -->
+                            <path d="M 60 100 L 60 130 A 40 40 0 0 0 140 130 L 140 100 Z" fill="#FDFBF7"/>
+                            <!-- Line across middle -->
+                            <line x1="60" y1="100" x2="140" y2="100" stroke="#692A2A" stroke-width="4"/>
+                            <!-- Eyes -->
+                            <circle cx="85" cy="80" r="6" fill="#FDFBF7"/>
+                            <circle cx="115" cy="80" r="6" fill="#FDFBF7"/>
+                            <!-- Smile -->
+                            <path d="M 90 115 Q 100 125 110 115" fill="none" stroke="#8B3A3A" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Sparkle -->
+                            <path d="M 150 40 L 155 30 L 165 25 L 155 20 L 150 10 L 145 20 L 135 25 L 145 30 Z" fill="#E8DCC4"/>
+                        </svg>
+                    </div>
+
+                    <!-- User Image Reference -->
+                    <div class="relative w-72 h-72 lg:w-96 lg:h-96">
+                        <img src="IMG_5844.JPG" alt="Đỗ Văn Trung" class="w-full h-full object-cover blob-shape border-4 border-white z-10 relative">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-beige-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12 title-line text-dark">Tóm tắt bản thân</h2>
+            <div class="bg-white rounded-3xl p-8 lg:p-12 shadow-xl shadow-beige-300/50 border border-beige-300 relative overflow-hidden">
+                <!-- Decorative element -->
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-redbrown-600/5 rounded-full blur-3xl"></div>
+                
+                <p class="text-lg leading-loose text-gray-700 italic">
+                    <i class="fa-solid fa-quote-left text-3xl text-redbrown-600/30 mb-4 block"></i>
+                    My name is Do Van Trung, and I possess an educational background centered on pharmacy, healthcare data analytics, and digital marketing. Over the past couple of years, I have actively expanded my academic and practical knowledge through programs like the AstraZeneca Asia Area Project iDEA 2025 and the 10XMarketing course. 
+                    <br><br>
+                    On the professional side, I have engaged in service partnerships with platforms such as Xanh SM and explored content creation via the TikTok Affiliate Program. As a native Vietnamese speaker who has served in the External Relations department of the Pharmacy English Club, I am thoroughly comfortable operating in bilingual English and Vietnamese settings. Additionally, I bring strong technical skills in statistical data classification and communication.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-4xl font-bold text-center mb-16 title-line text-dark">Dự án & Kinh nghiệm</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <div class="w-14 h-14 bg-redbrown-600 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-redbrown-600/30">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <span class="text-sm text-redbrown-600 font-bold tracking-wider uppercase">06/2025 - Hiện tại</span>
+                    <h3 class="font-serif text-2xl font-bold mt-2 mb-4">CÔNG TY TNHH QUANG TRUNG KIẾN ĐỨC</h3>
+                    <p class="font-semibold text-gray-800 mb-2">Vai trò: Founder & CEO</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Trực tiếp xây dựng và vận hành chuỗi cung ứng, thu mua hàng hóa. Nghiên cứu luật kinh tế, phân tích thị trường để tối ưu hóa chi phí và quản trị rủi ro hàng hóa hiệu quả.
+                    </p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <div class="w-14 h-14 bg-redbrown-600 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-redbrown-600/30">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <span class="text-sm text-redbrown-600 font-bold tracking-wider uppercase">2022 - 2026</span>
+                    <h3 class="font-serif text-2xl font-bold mt-2 mb-4">SẠP SHOW & MiniSHOW</h3>
+                    <p class="font-semibold text-gray-800 mb-2">Vai trò: Project Leader</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chủ trì lên kế hoạch vận hành dự án nghệ thuật, điều phối nhân sự, nghệ sĩ. Quản lý quan hệ đối tác tài trợ với các nhãn hàng ngành Mỹ phẩm, Thực phẩm.
+                    </p>
+                    <a href="https://sapshow.vn/" target="_blank" class="inline-block mt-4 text-sm font-bold text-redbrown-600 hover:underline">
+                        Xem chi tiết <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <div class="w-14 h-14 bg-redbrown-600 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-redbrown-600/30">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="text-sm text-redbrown-600 font-bold tracking-wider uppercase">2024 - 2025</span>
+                    <h3 class="font-serif text-2xl font-bold mt-2 mb-4">AstraZeneca iDEA & Marketing</h3>
+                    <p class="font-semibold text-gray-800 mb-2">Vai trò: Phân tích & Vận hành</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Tham gia AstraZeneca Asia Area Project iDEA 2025. Hợp tác đối tác dịch vụ Xanh SM, triển khai TikTok Affiliate Program và áp dụng kỹ năng từ khóa học 10XMarketing.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-beige-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="w-full lg:w-1/3">
+                    <h2 class="font-serif text-4xl font-bold mb-6 title-line text-dark">Kỹ năng Chuyên môn</h2>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Sự kết hợp giữa kiến thức hàn lâm ngành Dược và kinh nghiệm thực chiến trong vận hành, quản lý doanh nghiệp, truyền thông.
+                    </p>
+                    <img src="https://placehold.co/400x300/E8DCC4/8B3A3A?text=Data+%2B+Operations" alt="Skills Illustration" class="rounded-2xl shadow-lg w-full object-cover">
+                </div>
+                
+                <div class="w-full lg:w-2/3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Skill 1 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-beige-300">
+                            <h4 class="font-bold text-lg mb-3 flex items-center text-redbrown-600">
+                                <i class="fa-solid fa-database w-8"></i> Phân tích Dữ liệu
+                            </h4>
+                            <p class="text-sm text-gray-600">Khả năng đọc tài liệu chuyên ngành, phân loại thống kê (statistical data classification), phân tích dữ liệu y tế chăm sóc sức khỏe.</p>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-beige-300">
+                            <h4 class="font-bold text-lg mb-3 flex items-center text-redbrown-600">
+                                <i class="fa-solid fa-network-wired w-8"></i> Chuỗi Cung Ứng & Vận Hành
+                            </h4>
+                            <p class="text-sm text-gray-600">Thấu hiểu quy trình thu mua, kiểm soát hàng hóa, tối ưu chi phí và quản trị rủi ro doanh nghiệp thực tế.</p>
+                        </div>
+                        <!-- Skill 3 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-beige-300">
+                            <h4 class="font-bold text-lg mb-3 flex items-center text-redbrown-600">
+                                <i class="fa-solid fa-bullhorn w-8"></i> Truyền thông & Sáng tạo
+                            </h4>
+                            <p class="text-sm text-gray-600">Digital Marketing, kịch bản nội dung, quay dựng video cơ bản, quản lý dự án nghệ thuật quy mô sinh viên/đối tác.</p>
+                        </div>
+                        <!-- Skill 4 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-beige-300">
+                            <h4 class="font-bold text-lg mb-3 flex items-center text-redbrown-600">
+                                <i class="fa-solid fa-comments w-8"></i> Giao tiếp Ngoại giao
+                            </h4>
+                            <p class="text-sm text-gray-600">Làm việc song ngữ (Anh - Việt), thuyết trình xuất sắc, đàm phán tài trợ và quản lý quan hệ đối tác B2B, B2C.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-dark text-beige-200 py-16 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-redbrown-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="font-serif text-4xl font-bold mb-6 text-white">Kết nối với tôi</h2>
+            <p class="text-beige-300 mb-10 max-w-xl mx-auto">
+                Luôn cởi mở với những cơ hội hợp tác mới trong lĩnh vực Phân tích dữ liệu, Vận hành dự án và Phát triển Kinh doanh Dược phẩm.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-12">
+                <a href="mailto:trungdovan641@gmail.com" class="flex items-center gap-3 bg-white/10 hover:bg-redbrown-600 px-6 py-3 rounded-full transition duration-300 text-white font-medium">
+                    <i class="fa-solid fa-envelope text-xl"></i> trungdovan641@gmail.com
+                </a>
+                <a href="tel:0399407011" class="flex items-center gap-3 bg-white/10 hover:bg-redbrown-600 px-6 py-3 rounded-full transition duration-300 text-white font-medium">
+                    <i class="fa-solid fa-phone text-xl"></i> 0399 407 011
+                </a>
+                <a href="https://www.facebook.com/doovaantruung" target="_blank" class="flex items-center gap-3 bg-white/10 hover:bg-redbrown-600 px-6 py-3 rounded-full transition duration-300 text-white font-medium">
+                    <i class="fa-brands fa-facebook text-xl"></i> Facebook Profile
+                </a>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 mt-8 text-sm text-beige-300/60">
+                <p>&copy; 2026 Do Van Trung. Designed with Creativity.</p>
+                <p class="mt-2">📍 Ho Chi Minh City, Vietnam</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chat Widget -->
+    <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        
+        <!-- Chat Window -->
+        <div id="ai-chat-window" class="chat-closed w-80 sm:w-96 h-[28rem] bg-beige-100 rounded-2xl shadow-2xl border border-beige-300 overflow-hidden mb-4 flex flex-col absolute bottom-16 right-0">
+            <div class="bg-redbrown-600 text-white p-4 flex justify-between items-center shadow-md z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-redbrown-600">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">Trợ lý AI của Trung</h3>
+                        <p class="text-xs text-beige-200">Luôn sẵn sàng trả lời</p>
+                    </div>
+                </div>
+                <button id="close-chat" class="text-white hover:text-beige-200 transition-colors w-8 h-8 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 flex flex-col gap-3 relative">
+                <div class="message-bot">
+                    Xin chào! 👋 Tôi là trợ lý AI cá nhân của Đỗ Văn Trung. Tôi đã được học toàn bộ hồ sơ năng lực của anh ấy. Bạn muốn hỏi thêm về kinh nghiệm, kỹ năng, hay học vấn của Trung?
+                </div>
+            </div>
+
+            <div class="p-3 bg-white border-t border-beige-300 flex gap-2 items-center">
+                <input type="text" id="chat-input" class="flex-1 bg-beige-100 border border-beige-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-redbrown-600 focus:ring-1 focus:ring-redbrown-600 transition-all text-dark" placeholder="Gửi câu hỏi cho AI...">
+                <button id="send-chat" class="bg-redbrown-600 text-white min-w-[2.5rem] w-10 h-10 rounded-full flex items-center justify-center hover:bg-redbrown-700 transition-all shadow-md disabled:opacity-50">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Toggle Button -->
+        <button id="toggle-chat" class="bg-redbrown-600 text-white w-14 h-14 rounded-full shadow-[0_10px_25px_-5px_rgba(139,58,58,0.5)] flex items-center justify-center text-2xl hover:bg-redbrown-700 hover:scale-105 transition-all hover:animate-none animate-bounce relative z-20">
+            <i class="fa-solid fa-message"></i>
+            <span class="absolute top-0 right-0 w-3 h-3 bg-green-400 border-2 border-white rounded-full"></span>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleChatBtn = document.getElementById('toggle-chat');
+            const closeChatBtn = document.getElementById('close-chat');
+            const chatWindow = document.getElementById('ai-chat-window');
+            const chatInput = document.getElementById('chat-input');
+            const sendChatBtn = document.getElementById('send-chat');
+            const chatMessages = document.getElementById('chat-messages');
+
+            let isChatOpen = false;
+            let chatHistory = [];
+            let isGenerating = false;
+
+            // System Instruction contains all facts about you for the AI to base answers on.
+            const systemPrompt = `Bạn là trợ lý AI cá nhân lịch sự, chuyên nghiệp và thân thiện của Đỗ Văn Trung.
+Nhiệm vụ: Trả lời các câu hỏi của nhà tuyển dụng hoặc đối tác về Trung. Trả lời ngắn gọn (tối đa 3-4 câu), đúng trọng tâm.
+Ngôn ngữ: Tiếng Việt hoặc Tiếng Anh (tùy theo ngôn ngữ người dùng hỏi).
+
+Thông tin về Đỗ Văn Trung:
+- Học vấn: Sinh viên năm cuối ngành Dược (Hệ Chính quy), Đại học Y Dược TP.HCM (2022 - Hiện tại). Đang nghiên cứu khoa học tại bộ môn CNTT Dược và Hóa dược học.
+- Định hướng nghề nghiệp: Nhân sự đa năng ngành Dược phẩm/Y tế, Phân tích dữ liệu nghiên cứu (Healthcare Data Analytics), Digital Marketing, Quản trị chuỗi cung ứng.
+- Kinh nghiệm thực tế:
+  1. Founder & CEO tại CÔNG TY TNHH QUANG TRUNG KIẾN ĐỨC (06/2025 - Hiện tại): Xây dựng vận hành chuỗi cung ứng, thu mua, phân tích thị trường, quản trị rủi ro hàng hóa.
+  2. Project Leader chuỗi sự kiện âm nhạc SẠP SHOW (2022 - 2026): Lên kế hoạch vận hành, điều phối nhân sự, làm việc với nghệ sĩ, xin tài trợ từ nhãn hàng mỹ phẩm, thực phẩm.
+  3. Thành viên Ban điều hành, Trưởng dự án cộng đồng: CLB Tiếng Anh trường Dược (PEC) - mảng Đối ngoại, CLB Guitar Y Dược. Lên kịch bản, làm truyền thông.
+  4. Marketing & Hợp tác: Tham gia AstraZeneca Asia Area Project iDEA 2025. Hợp tác Xanh SM, làm TikTok Affiliate, hoàn thành khóa học 10XMarketing.
+- Kỹ năng nổi bật: Phân tích số liệu (đọc tài liệu, phân loại thống kê), Vận hành chuỗi cung ứng, Giao tiếp song ngữ Anh-Việt trôi chảy, Thuyết trình, Tổ chức sự kiện, Sản xuất nội dung.
+- Sinh năm: 10/10/2004. Khu vực: TP.HCM. SĐT: 0399407011. Email: trungdovan641@gmail.com.
+- Sở thích: Chụp ảnh, làm video ngắn, đi phượt, chạy bộ thể thao.
+
+Quy tắc: Tuyệt đối KHÔNG bịa đặt thông tin không có trong danh sách trên. Nếu được hỏi ngoài lề, hãy kh

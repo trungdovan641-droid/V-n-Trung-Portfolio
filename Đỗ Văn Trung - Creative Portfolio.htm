@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///Users/macos/Downloads/portfolio_v_n_trung.html#contact -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đỗ Văn Trung - Creative Portfolio</title>
+    <!-- Tailwind CSS cho layout -->
+    <script src="./Đỗ Văn Trung - Creative Portfolio_files/saved_resource"></script>
+    <!-- Google Fonts -->
+    <link href="./Đỗ Văn Trung - Creative Portfolio_files/css2" rel="stylesheet">
+    <!-- FontAwesome cho icon -->
+    <link rel="stylesheet" href="./Đỗ Văn Trung - Creative Portfolio_files/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            100: '#FDFBF7',
+                            200: '#F5EFE6', // Màu nền chính
+                            300: '#E8DCC4'
+                        },
+                        redbrown: {
+                            500: '#A34343', // Nâu đỏ sáng
+                            600: '#8B3A3A', // Nâu đỏ chủ đạo
+                            700: '#692A2A',
+                            800: '#4A1D1D'
+                        },
+                        dark: '#2D2926'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5EFE6;
+            color: #2D2926;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Creative Blob Shape for Image */
+        .blob-shape {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: morph 8s ease-in-out infinite;
+            box-shadow: 15px 15px 0px #8B3A3A;
+            transition: all 0.5s ease;
+        }
+        
+        .blob-shape:hover {
+            box-shadow: 25px 25px 0px #A34343;
+            transform: translateY(-5px);
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; }
+            34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+        }
+
+        /* Mascot Animations */
+        .mascot-container {
+            animation: float 4s ease-in-out infinite;
+        }
+        .mascot-arm-left {
+            transform-origin: top right;
+            animation: wave 2s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(30deg); }
+        }
+
+        /* Custom Cards */
+        .glass-card {
+            background: rgba(253, 251, 247, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 58, 58, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: #8B3A3A;
+            box-shadow: 0 20px 40px -15px rgba(139, 58, 58, 0.2);
+        }
+
+        /* Section Title Underline */
+        .title-line {
+            position: relative;
+            display: inline-block;
+        }
+        .title-line::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40%;
+            height: 4px;
+            background-color: #8B3A3A;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .title-line:hover::after {
+            width: 100%;
+        }
+
+        /* Skill Pills */
+        .skill-pill {
+            background-color: white;
+            border: 2px solid #E8DCC4;
+            color: #8B3A3A;
+            transition: all 0.3s;
+        }
+        .skill-pill:hover {
+            background-color: #8B3A3A;
+            color: white;
+            border-color: #8B3A3A;
+        }
+
+        /* AI Chat Widget Styles */
+        #ai-chat-window {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform-origin: bottom right;
+        }
+        .chat-open {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        .chat-closed {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+        .message-bot {
+            background-color: white;
+            color: #2D2926;
+            border: 1px solid #E8DCC4;
+            border-radius: 1rem 1rem 1rem 0;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            align-self: flex-start;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+        .message-user {
+            background-color: #8B3A3A;
+            color: white;
+            border-radius: 1rem 1rem 0 1rem;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            align-self: flex-end;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+        .typing-indicator span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #8B3A3A;
+            border-radius: 50%;
+            margin-right: 3px;
+            animation: typing 1s infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; margin-right: 0; }
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.-left-10{left:-2.5rem}.-right-20{right:-5rem}.-top-10{top:-2.5rem}.-top-20{top:-5rem}.bottom-16{bottom:4rem}.bottom-6{bottom:1.5rem}.right-0{right:0px}.right-6{right:1.5rem}.top-0{top:0px}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-20{height:5rem}.h-3{height:0.75rem}.h-64{height:16rem}.h-72{height:18rem}.h-8{height:2rem}.h-\[28rem\]{height:28rem}.h-full{height:100%}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-3{width:0.75rem}.w-64{width:16rem}.w-72{width:18rem}.w-8{width:2rem}.w-80{width:20rem}.w-full{width:100%}.min-w-\[2\.5rem\]{min-width:2.5rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-1\/3{--tw-translate-x:33.333333%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-col-reverse{flex-direction:column-reverse}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-16{gap:4rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-x-8 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem * var(--tw-space-x-reverse));margin-left:calc(2rem * calc(1 - var(--tw-space-x-reverse)))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-beige-300{--tw-border-opacity:1;border-color:rgb(232 220 196 / var(--tw-border-opacity, 1))}.border-redbrown-600{--tw-border-opacity:1;border-color:rgb(139 58 58 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.bg-beige-100{--tw-bg-opacity:1;background-color:rgb(253 251 247 / var(--tw-bg-opacity, 1))}.bg-beige-100\/90{background-color:rgb(253 251 247 / 0.9)}.bg-beige-300\/50{background-color:rgb(232 220 196 / 0.5)}.bg-dark{--tw-bg-opacity:1;background-color:rgb(45 41 38 / var(--tw-bg-opacity, 1))}.bg-green-400{--tw-bg-opacity:1;background-color:rgb(74 222 128 / var(--tw-bg-opacity, 1))}.bg-redbrown-600{--tw-bg-opacity:1;background-color:rgb(139 58 58 / var(--tw-bg-opacity, 1))}.bg-redbrown-600\/20{background-color:rgb(139 58 58 / 0.2)}.bg-redbrown-600\/5{background-color:rgb(139 58 58 / 0.05)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.object-cover{object-fit:cover}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-20{padding-bottom:5rem}.pt-32{padding-top:8rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.font-sans{font-family:"Plus Jakarta Sans", sans-serif}.font-serif{font-family:"Playfair Display", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-loose{line-height:2}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:0.05em}.text-beige-200{--tw-text-opacity:1;color:rgb(245 239 230 / var(--tw-text-opacity, 1))}.text-beige-300{--tw-text-opacity:1;color:rgb(232 220 196 / var(--tw-text-opacity, 1))}.text-beige-300\/60{color:rgb(232 220 196 / 0.6)}.text-dark{--tw-text-opacity:1;color:rgb(45 41 38 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-redbrown-600{--tw-text-opacity:1;color:rgb(139 58 58 / var(--tw-text-opacity, 1))}.text-redbrown-600\/30{color:rgb(139 58 58 / 0.3)}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_10px_25px_-5px_rgba\(139\2c 58\2c 58\2c 0\.5\)\]{--tw-shadow:0 10px 25px -5px rgba(139,58,58,0.5);--tw-shadow-colored:0 10px 25px -5px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-beige-300\/50{--tw-shadow-color:rgb(232 220 196 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-redbrown-600\/30{--tw-shadow-color:rgb(139 58 58 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-xl{--tw-drop-shadow:drop-shadow(0 20px 13px rgb(0 0 0 / 0.03)) drop-shadow(0 8px 5px rgb(0 0 0 / 0.08));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:animate-none:hover{animation:none}.hover\:bg-redbrown-600:hover{--tw-bg-opacity:1;background-color:rgb(139 58 58 / var(--tw-bg-opacity, 1))}.hover\:bg-redbrown-700:hover{--tw-bg-opacity:1;background-color:rgb(105 42 42 / var(--tw-bg-opacity, 1))}.hover\:text-beige-200:hover{--tw-text-opacity:1;color:rgb(245 239 230 / var(--tw-text-opacity, 1))}.hover\:text-redbrown-600:hover{--tw-text-opacity:1;color:rgb(139 58 58 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-redbrown-600:focus{--tw-border-opacity:1;border-color:rgb(139 58 58 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-redbrown-600:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(139 58 58 / var(--tw-ring-opacity, 1))}.disabled\:opacity-50:disabled{opacity:0.5}@media (min-width: 640px){.sm\:w-96{width:24rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:block{display:block}.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}}@media (min-width: 1024px){.lg\:h-96{height:24rem}.lg\:w-1\/2{width:50%}.lg\:w-1\/3{width:33.333333%}.lg\:w-2\/3{width:66.666667%}.lg\:w-96{width:24rem}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}.lg\:gap-20{gap:5rem}.lg\:p-12{padding:3rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:pb-28{padding-bottom:7rem}.lg\:pt-40{padding-top:10rem}.lg\:text-left{text-align:left}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style></head>
+<body class="font-sans antialiased text-dark">
+
+    <nav class="fixed w-full z-50 bg-beige-100/90 backdrop-blur-md border-b border-beige-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <span class="font-serif font-bold text-2xl text-redbrown-600 tracking-wider">ĐVT.</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="file:///Users/macos/Downloads/portfolio_v_n_trung.html#about" class="text-sm font-semibold hover:text-redbrown-600 transition">Giới thiệu</a>
+                    <a href="file:///Users/macos/Downloads/portfolio_v_n_trung.html#projects" class="text-sm font-semibold hover:text-redbrown-600 transition">Dự án</a>
+                    <a href="file:///Users/macos/Downloads/portfolio_v_n_trung.html#skills" class="text-sm font-semibold hover:text-redbrown-600 transition">Kỹ năng</a>
+                    <a href="file:///Users/macos/Downloads/portfolio_v_n_trung.html#contact" class="px-5 py-2 bg-redbrown-600 text-white rounded-full text-sm font-semibold hover:bg-redbrown-700 transition shadow-lg">Liên hệ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Content Left -->
+                <div class="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-beige-300/50 text-redbrown-600 font-semibold text-sm mb-6 shadow-sm border border-beige-300">
+                        💊 Dược sĩ | 📊 Data Analyst | 💼 CEO
+                    </div>
+                    <h1 class="font-serif text-5xl lg:text-6xl font-bold leading-tight mb-6 text-dark">
+                        Xin chào, tôi là <br>
+                        <span class="text-redbrown-600">Đỗ Văn Trung</span>
+                    </h1>
+                    <p class="text-lg lg:text-xl text-gray-600 mb-8 max-w-lg leading-relaxed">
+                        Chuyên gia đa nhiệm kết hợp chuyên môn ngành Dược, phân tích dữ liệu chăm sóc sức khỏe và quản trị vận hành sáng tạo.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="file:///Users/macos/Downloads/portfolio_v_n_trung.html#projects" class="px-8 py-3 bg-redbrown-600 text-white rounded-full font-bold shadow-lg hover:shadow-xl hover:bg-redbrown-700 transition-all transform hover:-translate-y-1">
+                            Xem Dự án
+                        </a>
+                        <a href="file:///Users/macos/Downloads/portfolio_v_n_trung.html#about" class="px-8 py-3 bg-transparent border-2 border-redbrown-600 text-redbrown-600 rounded-full font-bold hover:bg-redbrown-50 transition-all">
+                            Về tôi
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image Right -->
+                <div class="w-full lg:w-1/2 flex justify-center relative">
+                    <!-- The Animated Mascot -->
+                    <div class="absolute -top-10 -left-10 z-20 mascot-container drop-shadow-xl hidden md:block">
+                        <svg width="120" height="120" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shadow -->
+                            <ellipse cx="100" cy="180" rx="40" ry="10" fill="rgba(0,0,0,0.1)"></ellipse>
+                            <!-- Left Arm (Waving) -->
+                            <path class="mascot-arm-left" d="M 60 100 Q 20 80 40 40" fill="none" stroke="#8B3A3A" stroke-width="12" stroke-linecap="round"></path>
+                            <!-- Right Arm -->
+                            <path d="M 140 100 Q 180 120 160 160" fill="none" stroke="#8B3A3A" stroke-width="12" stroke-linecap="round"></path>
+                            <!-- Pill Body Top (Reddish Brown) -->
+                            <path d="M 60 100 L 60 70 A 40 40 0 0 1 140 70 L 140 100 Z" fill="#8B3A3A"></path>
+                            <!-- Pill Body Bottom (Beige/White) -->
+                            <path d="M 60 100 L 60 130 A 40 40 0 0 0 140 130 L 140 100 Z" fill="#FDFBF7"></path>
+                            <!-- Line across middle -->
+                            <line x1="60" y1="100" x2="140" y2="100" stroke="#692A2A" stroke-width="4"></line>
+                            <!-- Eyes -->
+                            <circle cx="85" cy="80" r="6" fill="#FDFBF7"></circle>
+                            <circle cx="115" cy="80" r="6" fill="#FDFBF7"></circle>
+                            <!-- Smile -->
+                            <path d="M 90 115 Q 100 125 110 115" fill="none" stroke="#8B3A3A" stroke-width="4" stroke-linecap="round"></path>
+                            <!-- Sparkle -->
+                            <path d="M 150 40 L 155 30 L 165 25 L 155 20 L 150 10 L 145 20 L 135 25 L 145 30 Z" fill="#E8DCC4"></path>
+                        </svg>
+                    </div>
+
+                    <!-- User Image Reference -->
+                    <div class="relative w-72 h-72 lg:w-96 lg:h-96">
+                        <img src="./Đỗ Văn Trung - Creative Portfolio_files/IMG_5844.JPG" alt="Đỗ Văn Trung" class="w-full h-full object-cover blob-shape border-4 border-white z-10 relative">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-beige-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12 title-line text-dark">Tóm tắt bản thân</h2>
+            <div class="bg-white rounded-3xl p-8 lg:p-12 shadow-xl shadow-beige-300/50 border border-beige-300 relative overflow-hidden">
+                <!-- Decorative element -->
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-redbrown-600/5 rounded-full blur-3xl"></div>
+                
+                <p class="text-lg leading-loose text-gray-700 italic">
+                    <i class="fa-solid fa-quote-left text-3xl text-redbrown-600/30 mb-4 block"></i>
+                    My name is Do Van Trung, and I possess an educational background centered on pharmacy, healthcare data analytics, and digital marketing. Over the past couple of years, I have actively expanded my academic and practical knowledge through programs like the AstraZeneca Asia Area Project iDEA 2025 and the 10XMarketing course. 
+                    <br><br>
+                    On the professional side, I have engaged in service partnerships with platforms such as Xanh SM and explored content creation via the TikTok Affiliate Program. As a native Vietnamese speaker who has served in the External Relations department of the Pharmacy English Club, I am thoroughly comfortable operating in bilingual English and Vietnamese settings. Additionally, I bring strong technical skills in statistical data classification and communication.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-4xl font-bold text-center mb-16 title-line text-dark">Dự án &amp; Kinh nghiệm</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <div class="w-14 h-14 bg-redbrown-600 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-redbrown-600/30">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <span class="text-sm text-redbrown-600 font-bold tracking-wider uppercase">06/2025 - Hiện tại</span>
+                    <h3 class="font-serif text-2xl font-bold mt-2 mb-4">CÔNG TY TNHH QUANG TRUNG KIẾN ĐỨC</h3>
+                    <p class="font-semibold text-gray-800 mb-2">Vai trò: Founder &amp; CEO</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Trực tiếp xây dựng và vận hành chuỗi cung ứng, thu mua hàng hóa. Nghiên cứu luật kinh tế, phân tích thị trường để tối ưu hóa chi phí và quản trị rủi ro hàng hóa hiệu quả.
+                    </p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <div class="w-14 h-14 bg-redbrown-600 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-redbrown-600/30">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <span class="text-sm text-redbrown-600 font-bold tracking-wider uppercase">2022 - 2026</span>
+                    <h3 class="font-serif text-2xl font-bold mt-2 mb-4">SẠP SHOW &amp; MiniSHOW</h3>
+                    <p class="font-semibold text-gray-800 mb-2">Vai trò: Project Leader</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chủ trì lên kế hoạch vận hành dự án nghệ thuật, điều phối nhân sự, nghệ sĩ. Quản lý quan hệ đối tác tài trợ với các nhãn hàng ngành Mỹ phẩm, Thực phẩm.
+                    </p>
+                    <a href="https://sapshow.vn/" target="_blank" class="inline-block mt-4 text-sm font-bold text-redbrown-600 hover:underline">
+                        Xem chi tiết <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <div class="w-14 h-14 bg-redbrown-600 text-white rounded-xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-redbrown-600/30">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="text-sm text-redbrown-600 font-bold tracking-wider uppercase">2024 - 2025</span>
+                    <h3 class="font-serif text-2xl font-bold mt-2 mb-4">AstraZeneca iDEA &amp; Marketing</h3>
+                    <p class="font-semibold text-gray-800 mb-2">Vai trò: Phân tích &amp; Vận hành</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Tham gia AstraZeneca Asia Area Project iDEA 2025. Hợp tác đối tác dịch vụ Xanh SM, triển khai TikTok Affiliate Program và áp dụng kỹ năng từ khóa học 10XMarketing.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-beige-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="w-full lg:w-1/3">
+                    <h2 class="font-serif text-4xl font-bold mb-6 title-line text-dark">Kỹ năng Chuyên môn</h2>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Sự kết hợp giữa kiến thức hàn lâm ngành Dược và kinh nghiệm thực chiến trong vận hành, quản lý doanh nghiệp, truyền thông.
+                    </p>
+                    <img src="./Đỗ Văn Trung - Creative Portfolio_files/8B3A3A" alt="Skills Illustration" class="rounded-2xl shadow-lg w-full object-cover">
+                </div>
+                
+                <div class="w-full lg:w-2/3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Skill 1 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-beige-300">
+                            <h4 class="font-bold text-lg mb-3 flex items-center text-redbrown-600">
+                                <i class="fa-solid fa-database w-8"></i> Phân tích Dữ liệu
+                            </h4>
+                            <p class="text-sm text-gray-600">Khả năng đọc tài liệu chuyên ngành, phân loại thống kê (statistical data classification), phân tích dữ liệu y tế chăm sóc sức khỏe.</p>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-beige-300">
+                            <h4 class="font-bold text-lg mb-3 flex items-center text-redbrown-600">
+                                <i class="fa-solid fa-network-wired w-8"></i> Chuỗi Cung Ứng &amp; Vận Hành
+                            </h4>
+                            <p class="text-sm text-gray-600">Thấu hiểu quy trình thu mua, kiểm soát hàng hóa, tối ưu chi phí và quản trị rủi ro doanh nghiệp thực tế.</p>
+                        </div>
+                        <!-- Skill 3 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-beige-300">
+                            <h4 class="font-bold text-lg mb-3 flex items-center text-redbrown-600">
+                                <i class="fa-solid fa-bullhorn w-8"></i> Truyền thông &amp; Sáng tạo
+                            </h4>
+                            <p class="text-sm text-gray-600">Digital Marketing, kịch bản nội dung, quay dựng video cơ bản, quản lý dự án nghệ thuật quy mô sinh viên/đối tác.</p>
+                        </div>
+                        <!-- Skill 4 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-beige-300">
+                            <h4 class="font-bold text-lg mb-3 flex items-center text-redbrown-600">
+                                <i class="fa-solid fa-comments w-8"></i> Giao tiếp Ngoại giao
+                            </h4>
+                            <p class="text-sm text-gray-600">Làm việc song ngữ (Anh - Việt), thuyết trình xuất sắc, đàm phán tài trợ và quản lý quan hệ đối tác B2B, B2C.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-dark text-beige-200 py-16 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-redbrown-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="font-serif text-4xl font-bold mb-6 text-white">Kết nối với tôi</h2>
+            <p class="text-beige-300 mb-10 max-w-xl mx-auto">
+                Luôn cởi mở với những cơ hội hợp tác mới trong lĩnh vực Phân tích dữ liệu, Vận hành dự án và Phát triển Kinh doanh Dược phẩm.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-12">
+                <a href="mailto:trungdovan641@gmail.com" class="flex items-center gap-3 bg-white/10 hover:bg-redbrown-600 px-6 py-3 rounded-full transition duration-300 text-white font-medium">
+                    <i class="fa-solid fa-envelope text-xl"></i> trungdovan641@gmail.com
+                </a>
+                <a href="tel:0399407011" class="flex items-center gap-3 bg-white/10 hover:bg-redbrown-600 px-6 py-3 rounded-full transition duration-300 text-white font-medium">
+                    <i class="fa-solid fa-phone text-xl"></i> 0399 407 011
+                </a>
+                <a href="https://www.facebook.com/doovaantruung" target="_blank" class="flex items-center gap-3 bg-white/10 hover:bg-redbrown-600 px-6 py-3 rounded-full transition duration-300 text-white font-medium">
+                    <i class="fa-brands fa-facebook text-xl"></i> Facebook Profile
+                </a>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 mt-8 text-sm text-beige-300/60">
+                <p>© 2026 Do Van Trung. Designed with Creativity.</p>
+                <p class="mt-2">📍 Ho Chi Minh City, Vietnam</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chat Widget -->
+    <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        
+        <!-- Chat Window -->
+        <div id="ai-chat-window" class="chat-closed w-80 sm:w-96 h-[28rem] bg-beige-100 rounded-2xl shadow-2xl border border-beige-300 overflow-hidden mb-4 flex flex-col absolute bottom-16 right-0">
+            <div class="bg-redbrown-600 text-white p-4 flex justify-between items-center shadow-md z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-redbrown-600">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">Trợ lý AI của Trung</h3>
+                        <p class="text-xs text-beige-200">Luôn sẵn sàng trả lời</p>
+                    </div>
+                </div>
+                <button id="close-chat" class="text-white hover:text-beige-200 transition-colors w-8 h-8 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 flex flex-col gap-3 relative">
+                <div class="message-bot">
+                    Xin chào! 👋 Tôi là trợ lý AI cá nhân của Đỗ Văn Trung. Tôi đã được học toàn bộ hồ sơ năng lực của anh ấy. Bạn muốn hỏi thêm về kinh nghiệm, kỹ năng, hay học vấn của Trung?
+                </div>
+            </div>
+
+            <div class="p-3 bg-white border-t border-beige-300 flex gap-2 items-center">
+                <input type="text" id="chat-input" class="flex-1 bg-beige-100 border border-beige-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-redbrown-600 focus:ring-1 focus:ring-redbrown-600 transition-all text-dark" placeholder="Gửi câu hỏi cho AI...">
+                <button id="send-chat" class="bg-redbrown-600 text-white min-w-[2.5rem] w-10 h-10 rounded-full flex items-center justify-center hover:bg-redbrown-700 transition-all shadow-md disabled:opacity-50">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Toggle Button -->
+        <button id="toggle-chat" class="bg-redbrown-600 text-white w-14 h-14 rounded-full shadow-[0_10px_25px_-5px_rgba(139,58,58,0.5)] flex items-center justify-center text-2xl hover:bg-redbrown-700 hover:scale-105 transition-all hover:animate-none animate-bounce relative z-20">
+            <i class="fa-solid fa-message"></i>
+            <span class="absolute top-0 right-0 w-3 h-3 bg-green-400 border-2 border-white rounded-full"></span>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleChatBtn = document.getElementById('toggle-chat');
+            const closeChatBtn = document.getElementById('close-chat');
+            const chatWindow = document.getElementById('ai-chat-window');
+            const chatInput = document.getElementById('chat-input');
+            const sendChatBtn = document.getElementById('send-chat');
+            const chatMessages = document.getElementById('chat-messages');
+
+            let isChatOpen = false;
+            let chatHistory = [];
+            let isGenerating = false;
+
+            // System Instruction contains all facts about you for the AI to base answers on.
+            const systemPrompt = `Bạn là trợ lý AI cá nhân lịch sự, chuyên nghiệp và thân thiện của Đỗ Văn Trung.
+Nhiệm vụ: Trả lời các câu hỏi của nhà tuyển dụng hoặc đối tác về Trung. Trả lời ngắn gọn (tối đa 3-4 câu), đúng trọng tâm.
+Ngôn ngữ: Tiếng Việt hoặc Tiếng Anh (tùy theo ngôn ngữ người dùng hỏi).
+
+Thông tin về Đỗ Văn Trung:
+- Học vấn: Sinh viên năm cuối ngành Dược (Hệ Chính quy), Đại học Y Dược TP.HCM (2022 - Hiện tại). Đang nghiên cứu khoa học tại bộ môn CNTT Dược và Hóa dược học.
+- Định hướng nghề nghiệp: Nhân sự đa năng ngành Dược phẩm/Y tế, Phân tích dữ liệu nghiên cứu (Healthcare Data Analytics), Digital Marketing, Quản trị chuỗi cung ứng.
+- Kinh nghiệm thực tế:
+  1. Founder & CEO tại CÔNG TY TNHH QUANG TRUNG KIẾN ĐỨC (06/2025 - Hiện tại): Xây dựng vận hành chuỗi cung ứng, thu mua, phân tích thị trường, quản trị rủi ro hàng hóa.
+  2. Project Leader chuỗi sự kiện âm nhạc SẠP SHOW (2022 - 2026): Lên kế hoạch vận hành, điều phối nhân sự, làm việc với nghệ sĩ, xin tài trợ từ nhãn hàng mỹ phẩm, thực phẩm.
+  3. Thành viên Ban điều hành, Trưởng dự án cộng đồng: CLB Tiếng Anh trường Dược (PEC) - mảng Đối ngoại, CLB Guitar Y Dược. Lên kịch bản, làm truyền thông.
+  4. Marketing & Hợp tác: Tham gia AstraZeneca Asia Area Project iDEA 2025. Hợp tác Xanh SM, làm TikTok Affiliate, hoàn thành khóa học 10XMarketing.
+- Kỹ năng nổi bật: Phân tích số liệu (đọc tài liệu, phân loại thống kê), Vận hành chuỗi cung ứng, Giao tiếp song ngữ Anh-Việt trôi chảy, Thuyết trình, Tổ chức sự kiện, Sản xuất nội dung.
+- Sinh năm: 10/10/2004. Khu vực: TP.HCM. SĐT: 0399407011. Email: trungdovan641@gmail.com.
+- Sở thích: Chụp ảnh, làm video ngắn, đi phượt, chạy bộ thể thao.
+
+Quy tắc: Tuyệt đối KHÔNG bịa đặt thông tin không có trong danh sách trên. Nếu được hỏi ngoài lề, hãy kh</script></body></html>
